@@ -401,6 +401,12 @@ footer { background:var(--deep); border-top:1px solid var(--border); padding:cla
 .realshot-img img { width:100%; height:auto; display:block; }
 .realshot-text { font-family:'EB Garamond',serif; font-size:clamp(17px,2.4vw,21px); line-height:1.7; color:rgba(255,255,255,.55); margin-top:18px; max-width:420px; }
 @media (min-width:820px) { .realshot-inner { grid-template-columns:minmax(0,460px) 1fr; gap:64px; } .realshot-img { margin:0; } }
+.realshot-pair { display:grid; grid-template-columns:1fr; gap:12px; width:100%; max-width:460px; margin:0 auto; }
+.realshot-pair figure { margin:0; position:relative; overflow:hidden; background:var(--surface); aspect-ratio:4/5; }
+.realshot-pair img { width:100%; height:100%; object-fit:cover; object-position:center 35%; display:block; }
+.realshot-pair figcaption { position:absolute; left:0; right:0; bottom:0; padding:30px 14px 12px; font-size:8px; letter-spacing:.3em; text-transform:uppercase; color:rgba(255,255,255,.75); background:linear-gradient(transparent, rgba(0,0,0,.78)); }
+@media (min-width:600px) { .realshot-pair { grid-template-columns:1fr 1fr; max-width:none; } }
+@media (min-width:820px) { .realshot-inner { grid-template-columns:minmax(0,640px) 1fr; gap:56px; } .realshot-pair { margin:0; } }
 
 /* MOBILE MENU */
 .nav-burger { display:flex; width:36px; height:36px; align-items:center; justify-content:center; flex-direction:column; gap:6px; margin-right:-8px; }
@@ -628,21 +634,6 @@ html.menu-lock { overflow:hidden; }
 
   </div>
 
-  <div class="lookbook-scroll reveal d4" style="margin-top:clamp(8px,1.5vw,14px);">
-    <div class="lbook-card">
-      <img src="cc-look-faith-over-fear.webp" alt="Faith Over Fear Hoodie" loading="lazy" decoding="async">
-      <div class="lbook-overlay"><p>Winter Uniform</p><h4>Faith Over Fear Hoodie</h4></div>
-    </div>
-    <div class="lbook-card">
-      <img src="cc-look-lion-hoodie.webp" alt="Lion Graphic Hoodie" loading="lazy" decoding="async">
-      <div class="lbook-overlay"><p>Winter Uniform</p><h4>Lion Graphic Hoodie</h4></div>
-    </div>
-    <div class="lbook-card">
-      <img src="cc-look-lion-zip.webp" alt="Lion Graphic Zip Up" loading="lazy" decoding="async">
-      <div class="lbook-overlay"><p>Winter Uniform</p><h4>Lion Graphic Zip Up</h4></div>
-    </div>
-  </div>
-
 </div>
 
 <div class="products-section spy px" id="products">
@@ -833,14 +824,21 @@ html.menu-lock { overflow:hidden; }
 
 <div class="realshot spy px" id="lookbook">
   <div class="realshot-inner">
-    <div class="realshot-img reveal">
-      <img src="Screenshot_20261007-174808_Photos~2.png" alt="Trust In G-D tee worn on a beach in front of the ocean" loading="lazy" decoding="async">
+    <div class="realshot-pair reveal">
+      <figure>
+        <img src="Screenshot_20261007-174808_Photos~2.png" alt="Trust In G-D tee worn on a beach in front of the ocean" loading="lazy" decoding="async">
+        <figcaption>Trust In G-D Tee</figcaption>
+      </figure>
+      <figure>
+        <img src="cc-real-worn-duo-900.webp" srcset="cc-real-worn-duo-540.webp 540w, cc-real-worn-duo-900.webp 900w" sizes="(min-width:820px) 310px, (min-width:600px) 45vw, 100vw" width="900" height="1125" alt="Faith Over Fear and Trust In G-D hoodies worn from behind" loading="lazy" decoding="async">
+        <figcaption>Faith Over Fear + Trust In G-D</figcaption>
+      </figure>
     </div>
     <div class="realshot-copy">
       <p class="eyebrow reveal" style="margin-bottom:14px;">The Real Thing</p>
-      <h2 class="section-title reveal d1">Trust In G-D</h2>
-      <p class="realshot-text reveal d2">A real piece, worn for real. No renders. More photos land here as the new pieces come in.</p>
-      <a href="https://shop.chosencentury.com/product/30041224" target="_blank" class="btn btn-solid mag reveal d3" style="margin-top:28px;">Shop This Tee</a>
+      <h2 class="section-title reveal d1">Worn For<br>Real</h2>
+      <p class="realshot-text reveal d2">Real pieces, worn for real. No renders. More photos land here as the new pieces come in.</p>
+      <a href="https://shop.chosencentury.com/collection/the-winter-uniform" target="_blank" class="btn btn-solid mag reveal d3" style="margin-top:28px;">Shop The Winter Uniform</a>
     </div>
   </div>
 </div>
