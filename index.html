@@ -409,7 +409,17 @@ footer { background:var(--deep); border-top:1px solid var(--border); padding:cla
 .lb-card:hover img { transform:scale(1.04); }
 .lb-cap { position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:space-between; align-items:flex-end; gap:12px; padding:56px 16px 16px; background:linear-gradient(transparent, rgba(0,0,0,.88)); }
 .lb-name { font-family:'Bebas Neue',sans-serif; font-size:clamp(20px,5.4vw,24px); line-height:1.05; letter-spacing:.06em; color:#fff; }
-.lb-shop { font-size:9px; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); white-space:nowrap; }
+.lb-name small { display:block; margin-top:6px; font-family:'EB Garamond',serif; font-size:16px; letter-spacing:.08em; color:rgba(255,255,255,.7); }
+.lb-shop { font-size:9px; font-weight:700; letter-spacing:.26em; text-transform:uppercase; white-space:nowrap; background:var(--white); color:var(--black); padding:10px 14px; transition:background .2s; }
+.lb-card:hover .lb-shop { background:var(--gold); }
+.hero-cta { margin-top:38px; display:flex; flex-direction:column; align-items:center; gap:18px; opacity:0; animation:up .9s .9s forwards; }
+.btn-lg { padding:18px 40px; font-size:11px; }
+.hero-trust { font-size:9px; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.42); line-height:1.9; }
+@media (max-width:699px) {
+  .lb-grid { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; gap:12px; margin-left:calc(-1*var(--px)); margin-right:calc(-1*var(--px)); padding:0 var(--px); scroll-padding-left:var(--px); scrollbar-width:none; }
+  .lb-grid::-webkit-scrollbar { display:none; }
+  .lb-card { flex:0 0 80%; scroll-snap-align:start; }
+}
 @media (min-width:700px) { .lb-grid { grid-template-columns:repeat(3,1fr); } }
 
 /* MOBILE MENU */
@@ -441,6 +451,14 @@ html.menu-lock { overflow:hidden; }
 .hero { min-height:78svh; }
 .fw-countdown.spy { padding-top:clamp(40px,6vw,70px); padding-bottom:clamp(28px,4vw,48px); }
 .summer-drop.spy { padding-top:clamp(36px,5vw,60px); }
+.hero-h1 { font-size:clamp(76px, min(18vw, 24svh), 210px); }
+.hero-body { padding-bottom:56px; }
+.scroll-cue { display:none; }
+.hero-trust { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 20px; }
+.hero-trust span { white-space:nowrap; }
+.hero-look { font-family:'EB Garamond',serif; font-style:italic; font-size:16px; letter-spacing:.05em; color:rgba(255,255,255,.55); border-bottom:1px solid rgba(255,255,255,.25); padding-bottom:2px; transition:color .2s, border-color .2s; }
+.hero-look:hover { color:var(--gold); border-color:var(--gold); }
+@media (max-width:520px) { .hero-trust { letter-spacing:.13em; font-size:8.5px; gap:4px 14px; max-width:340px; } }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FYLCB7ZZYS"></script>
@@ -475,8 +493,8 @@ html.menu-lock { overflow:hidden; }
 
 <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
   <div class="mm-links">
-    <a href="#winter-uniform">Winter Uniform</a>
     <a href="#lookbook">Lookbook</a>
+    <a href="#winter-uniform">Winter Uniform</a>
     <a href="#story">Story</a>
     <a href="#products">Shop</a>
     <a href="#faq">FAQ</a>
@@ -500,6 +518,11 @@ html.menu-lock { overflow:hidden; }
     <p class="hero-eyebrow">Faith Collection · FW 2026</p>
     <h1 class="hero-h1">CHOSEN<span class="ghost">CENTURY</span></h1>
     <p class="hero-sub">Uniforms for the Faithful</p>
+    <div class="hero-cta">
+      <a href="https://shop.chosencentury.com" target="_blank" rel="noopener" class="btn btn-solid btn-lg mag">Shop The Collection</a>
+      <p class="hero-trust"><span>Free US shipping</span><span>30-day returns</span><span>Secure checkout</span></p>
+      <a href="#lookbook" class="hero-look">Or browse the lookbook ↓</a>
+    </div>
     <div class="hero-btns">
       <a href="#winter-drop" class="btn btn-solid mag">Winter Uniform</a>
       <a href="#story"       class="btn btn-outline mag">The Story</a>
@@ -537,6 +560,28 @@ html.menu-lock { overflow:hidden; }
     </div>
   </div>
 </div>
+
+<section class="realshot spy px" id="lookbook">
+  <div class="lb-head">
+    <p class="eyebrow reveal" style="margin-bottom:14px;">The Lookbook</p>
+    <h2 class="section-title reveal d1">Worn For Real</h2>
+    <p class="realshot-text reveal d2">Real pieces, worn for real. No renders. Tap a look to shop it. Free US shipping.</p>
+  </div>
+  <div class="lb-grid">
+    <a class="lb-card mag reveal d1" href="https://shop.chosencentury.com/product/30041224" target="_blank" rel="noopener">
+      <img src="cc-look-trust-in-gd-tee-900.webp" srcset="cc-look-trust-in-gd-tee-540.webp 540w, cc-look-trust-in-gd-tee-900.webp 900w" sizes="(min-width:700px) 330px, 100vw" width="900" height="1125" alt="Trust In G-D tee worn on a beach in front of the ocean" loading="lazy" decoding="async">
+      <span class="lb-cap"><span class="lb-name">Trust In G-D Tee<small>$24.99</small></span><span class="lb-shop">Shop Now</span></span>
+    </a>
+    <a class="lb-card mag reveal d2" href="https://shop.chosencentury.com/product/30301304" target="_blank" rel="noopener">
+      <img src="cc-look-faith-over-fear-hoodie-900.webp" srcset="cc-look-faith-over-fear-hoodie-540.webp 540w, cc-look-faith-over-fear-hoodie-900.webp 900w" sizes="(min-width:700px) 330px, 100vw" width="900" height="1125" alt="Faith Over Fear hoodie worn from behind" loading="lazy" decoding="async">
+      <span class="lb-cap"><span class="lb-name">Faith Over Fear Hoodie<small>$39.95</small></span><span class="lb-shop">Shop Now</span></span>
+    </a>
+    <a class="lb-card mag reveal d3" href="https://shop.chosencentury.com/product/30301192" target="_blank" rel="noopener">
+      <img src="cc-look-trust-in-gd-hoodie-900.webp" srcset="cc-look-trust-in-gd-hoodie-540.webp 540w, cc-look-trust-in-gd-hoodie-900.webp 900w" sizes="(min-width:700px) 330px, 100vw" width="900" height="1125" alt="Trust In G-D hoodie worn from behind" loading="lazy" decoding="async">
+      <span class="lb-cap"><span class="lb-name">Trust In G-D Hoodie<small>$39.95</small></span><span class="lb-shop">Shop Now</span></span>
+    </a>
+  </div>
+</section>
 
 <div class="fw-countdown spy px" id="winter-uniform">
   <div class="fw-inner">
@@ -827,28 +872,6 @@ html.menu-lock { overflow:hidden; }
 
   </div>
 </div>
-
-<section class="realshot spy px" id="lookbook">
-  <div class="lb-head">
-    <p class="eyebrow reveal" style="margin-bottom:14px;">The Lookbook</p>
-    <h2 class="section-title reveal d1">Worn For Real</h2>
-    <p class="realshot-text reveal d2">Real pieces, worn for real. No renders. More photos land here as the new pieces come in.</p>
-  </div>
-  <div class="lb-grid">
-    <a class="lb-card mag reveal d1" href="https://shop.chosencentury.com/product/30041224" target="_blank" rel="noopener">
-      <img src="cc-look-trust-in-gd-tee-900.webp" srcset="cc-look-trust-in-gd-tee-540.webp 540w, cc-look-trust-in-gd-tee-900.webp 900w" sizes="(min-width:700px) 330px, 100vw" width="900" height="1125" alt="Trust In G-D tee worn on a beach in front of the ocean" loading="lazy" decoding="async">
-      <span class="lb-cap"><span class="lb-name">Trust In G-D Tee</span><span class="lb-shop">Shop →</span></span>
-    </a>
-    <a class="lb-card mag reveal d2" href="https://shop.chosencentury.com/product/30301304" target="_blank" rel="noopener">
-      <img src="cc-look-faith-over-fear-hoodie-900.webp" srcset="cc-look-faith-over-fear-hoodie-540.webp 540w, cc-look-faith-over-fear-hoodie-900.webp 900w" sizes="(min-width:700px) 330px, 100vw" width="900" height="1125" alt="Faith Over Fear hoodie worn from behind" loading="lazy" decoding="async">
-      <span class="lb-cap"><span class="lb-name">Faith Over Fear Hoodie</span><span class="lb-shop">Shop →</span></span>
-    </a>
-    <a class="lb-card mag reveal d3" href="https://shop.chosencentury.com/product/30301192" target="_blank" rel="noopener">
-      <img src="cc-look-trust-in-gd-hoodie-900.webp" srcset="cc-look-trust-in-gd-hoodie-540.webp 540w, cc-look-trust-in-gd-hoodie-900.webp 900w" sizes="(min-width:700px) 330px, 100vw" width="900" height="1125" alt="Trust In G-D hoodie worn from behind" loading="lazy" decoding="async">
-      <span class="lb-cap"><span class="lb-name">Trust In G-D Hoodie</span><span class="lb-shop">Shop →</span></span>
-    </a>
-  </div>
-</section>
 
 <p class="sizehelp reveal">Not sure on size? Every product page has a full size guide, so check it before you order.</p>
 
